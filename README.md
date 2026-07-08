@@ -62,3 +62,10 @@ import pyvisa
 rm = pyvisa.ResourceManager("@py")
 print(rm.list_resources())
 ```
+### Anfatec USB LockIn 250
+
+The lock-in is detected by macOS in System Profiler, but it does not appear as:
+- a PyVISA resource
+- a serial device under `/dev/cu.*`
+
+Communication likely requires the Anfatec USB driver/API. This will be handled in a later development step.
