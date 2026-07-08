@@ -68,4 +68,14 @@ The lock-in is detected by macOS in System Profiler, but it does not appear as:
 - a PyVISA resource
 - a serial device under `/dev/cu.*`
 
-Communication likely requires the Anfatec USB driver/API. This will be handled in a later development step.
+Communication likely requires the Anfatec USB driver/API.
+
+### Anfatec USB LockIn 250
+
+The lock-in is detected as a vendor-specific USB device and can be accessed using PyUSB.
+
+USB details:
+- Vendor ID: `0x2697`
+- Product ID: `0x2000`
+- Bulk OUT: `0x02`
+- Bulk IN: `0x86`, `0x84`
