@@ -40,3 +40,25 @@ The objective of Stage 1 is to automate the existing MOKE measurement system whi
 * Temperature-dependent measurements
 * Graphical user interface (GUI)
 * Advanced measurement automation
+
+## Development Setup
+
+### Tektronix PWS4305
+
+Communication uses PyVISA with the `pyvisa-py` backend.
+
+**Dependencies**
+
+```bash
+brew install libusb
+python3 -m pip install pyvisa pyvisa-py pyusb
+```
+
+**Test connection**
+
+```python
+import pyvisa
+
+rm = pyvisa.ResourceManager("@py")
+print(rm.list_resources())
+```
