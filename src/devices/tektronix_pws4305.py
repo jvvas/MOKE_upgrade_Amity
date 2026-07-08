@@ -3,6 +3,13 @@ import time
 
 class TektronixPWS4305:
     def __init__(self, resource_name = None, simulation = False):
+        
+        """
+        Create a Tektronix PWS4305 driver object.
+        Stores connection details, simulation mode, and safety limits.
+        No hardware connection is made until connect() is called.
+        """
+        
         self.resource_name = resource_name
         self.simulation = simulation
         self.connected = False
@@ -19,22 +26,38 @@ class TektronixPWS4305:
         self.max_current_A = max_current_A
 
     def connect(self):
+
+        """
+        Connect to the Tektronix PWS4305 power supply.
+        Opens a VISA session and initializes communication with the
+        instrument. In simulation mode, no hardware connection is made.
+        """
+        
         if self.simulation:
             self.connected = True
             print("Connected to simulated Tektronix PWS4305")
             return
-        rm = pyvisa.ResourceManager()
-        resources = rm.list_resources()
-
-        if len(resources) == 0:
-            raise RuntimeError("No VISA instruments found. Check USB cable, power and VISA drivers")
         
-        print("Available VISA resources:")
-        print(resources)
+        self.rm = pyvisa.ResourceManager()
+        if self.resource_name is None:
+            resources = rm.list_resources()
+            print("Availabe VISA resources:", resources)
+            raise RuntimeError("No resource_name specified. Please select from the resources mentioned")
+
+        self.instrument = self.rm.open_resource(self.resource_name)
+        self.instrument.timeout = 5000
+        self.connected = True
+        print(f"Connected to {self.resource_name}")
 
         ## need to connect to the device based on the options available and set the voltage limits and set current to 0
 
     def identify(self):
+        
+        """
+        Return the instrument identification string.
+        Uses the SCPI *IDN? query in real mode.
+        """
+        
         if self.simulation:
             return "TEKTRONIX, PWS4305, SIMULATED"
         self._check_connected()
@@ -42,10 +65,22 @@ class TektronixPWS4305:
         return self.instrument.query("*IDN?").strip()
 
     def _check_connected(self):
+
+        """
+        Raise an error if the power supply is not connected.
+        Used internally before commands that require an active connection.
+        """
+        
         if not self.connected:
             raise RuntimeError("Power supply is not connected") 
 
     def output_on(self):
+
+        """
+
+        Turn the power supply output on.
+    
+        """
         self._check_connected()
 
         if self.simulation:
@@ -55,6 +90,13 @@ class TektronixPWS4305:
         self.instrument.write("OUTP ON")
 
     def output_off(self):
+   
+    """
+    
+    Turn the power supply output off.
+    
+    """
+        
         self._check_connected()
 
         if self.simulation:
@@ -64,6 +106,13 @@ class TektronixPWS4305:
         self.instrument.write("OUTP OFF")
 
     def set_voltage_limit(self, voltage_V):
+        
+        """
+        Set the voltage limit in volts.
+        The value is checked against the configured safety limit before 
+        being sent to the instrument.
+        """
+        
         self._check_connected()
 
         if voltage_V> self.max_voltage_V:
@@ -76,11 +125,19 @@ class TektronixPWS4305:
         if self.simulation:
             self.voltage_limit_V = voltage_V
             print(f"Voltage limit set to {self.voltage_limit_V} V")  
-        return
+            return
 
         self.instrument.write(f"VOLT {voltage_V}")
+        #print(f"Sending SCPI VOLT {voltage_V}")
 
     def set_current(self, current_A):
+
+        """
+        Set the current setpoint in amperes.
+        Only positive current values are allowed. Field polarity will be 
+        handled separately by the polarity relay.
+        """
+        
         self._check_connected()
 
         if current_A < 0:
@@ -92,7 +149,7 @@ class TektronixPWS4305:
 
         if self.simulation:
             print(f"Current setpoint set to {self.current_setpoint_A} A")
-        return
+            return
 
         self.instrument.write(f"CURR {current_A}")
 
@@ -103,6 +160,11 @@ class TektronixPWS4305:
         return self.voltage_limit_V
 
     def measure_current(self):
+
+        """
+        Measure and return the actual output current in volts.
+        """
+        
         self._check_connected()
 
         if self.simulation:
@@ -112,6 +174,11 @@ class TektronixPWS4305:
         return float(response)
 
     def measure_voltage(self):
+
+        """
+        Measure and return the actual output voltage in volts.
+        """
+
         self._check_connected()
 
         if self.simulation:
@@ -120,7 +187,13 @@ class TektronixPWS4305:
         response = self.instrument.query("MEAS:VOLT?")
         return float(response)
 
-    def disconnect(self):        
+    def disconnect(self):
+
+        """
+        Close the VISA connection to the instrument.
+        The stored driver settings are preserved after disconnecting.
+        """
+        
         if not self.connected:
             print("Power supply is already disconnected")
             return
@@ -140,6 +213,12 @@ class TektronixPWS4305:
         print("Disconnected")
 
     def ramp_current(self, target_current_A, step_A = 0.01, delay_s = 0.2):
+        """
+        Ramp the current setpoint smoothly to the target value.
+        The output state is not changed by this function. Call 
+        output_on() or output_off() explicitly outside this method.
+        """
+        
         self._check_connected()
 
         if target_current_A < 0:
@@ -165,6 +244,12 @@ class TektronixPWS4305:
             time.sleep(delay_s)
 
     def emergency_stop(self):
+
+        """
+        Immediately set current to zero and turn the output off.
+        The VISA connection remains open after this command.
+        """
+        
         self._check_connected()
 
         try:
@@ -175,6 +260,12 @@ class TektronixPWS4305:
         print("Emergency stop executed")
 
     def shutdown(self):
+
+        """
+        Safely ramp current to zero, turn output off, and disconnect.
+        Intended as the normal end-of-experiment shutdown sequence.
+        """
+        
         self._check_connected()
 
         self.ramp_current(0.0)
