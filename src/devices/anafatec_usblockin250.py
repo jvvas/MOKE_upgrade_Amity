@@ -1,3 +1,8 @@
+try:
+    from . import LockIn_IOCTL 
+except ImportError:
+    LockIn_IOCTL = None
+    
 class AnafatecLockIn250:
     def __init__(self, simulation= True):
         self.simulation = simulation
@@ -53,21 +58,37 @@ class AnafatecLockIn250:
             self.device = "Simulated LockIn"
             print("Connected to simulated Anfatec USB LockIn 250")
             return
+            
+        if LockIn_IOCTL is None:
+                raise RuntimeError(
+                    "LockIn_IOCTL could not be imported This requires windows and drivers from Anafatec".
+                        )
 
-        pass
-        "TODO:Need to add actual connection methods here"
+        ##connects to the device
+        
+        self.device = LockIn_IOCTL.LockIn()
+        self.connected = True
+
+        ##initializes the devices to initial settings
+
+        self.set_frequency(self.frequency_Hz)
+        self.set_amplitude(self.amplitude_V)
+        self.set_phase(self.phase_deg)
+        self.set_sensitivity_index(self.sensitivity_index)
+        self.set_reference_source(self.reference_source_index)
+        self.set_time_constant_index(self.time_constant_index)
+
 
     def disconnect(self):
         if not self.connected:
             print("Lock-in already disconnected")
             return
-            
-        if self.simulation:
-            self.connected = False
-            self.device = None
-            print("Simulated Anfatec USB LockIn 250 disconnected")
-            return
 
+        self.connected = False
+        self.device = None
+            
+
+        print("Anfatec USB LockIn 250 disconnected")
         #TODO: Disconnect real device
 
     def _check_connected(self):
@@ -78,6 +99,8 @@ class AnafatecLockIn250:
         self._check_connected()
         if self.simulation:
             return "Anafetec USB LockIn 250 :Simulated"
+
+        return "Anafatec USB LockIn 250"
 
         # TODO: Query the real device
         #self._check_connected()
@@ -99,6 +122,10 @@ class AnafatecLockIn250:
             print(f"Frequency set to {self.frequency_Hz} Hz")
             return
 
+        self.device.SetLockInFreq(self.frequency_Hz)
+
+        print(f"Frequency set to {self.frequency_Hz} Hz")
+
         #TODO passing the frequency to the actual device
 
     def get_frequency(self):
@@ -117,7 +144,9 @@ class AnafatecLockIn250:
             return
 
         #TODO: actual device pass
-        pass
+        self.device.SetLockInAmpl(self.amplitude_V)
+
+        print(f"Amplitude set to {self.amplitude_V} V")
 
     def get_amplitude(self):
         self._check_connected()
@@ -134,9 +163,11 @@ class AnafatecLockIn250:
             print(f"Phase has been set to {self.phase_deg} deg")
             return
 
-        #TODO: Actual device setting
+        
+        self.device.SetLockInPhase(self.phase_deg)
 
-        pass
+        print(f"Phase set to {self.phase_deg} deg")
+        
 
     def get_phase(self):
         self._check_connected()
@@ -159,7 +190,8 @@ class AnafatecLockIn250:
             return
 
         #TODO: Actual device setting
-        pass
+        self.device.SetLockInTimeConst(self.time_constant_index)
+        print(f"Time constant set to {self.time_constant_s} s")
 
     def get_time_constant(self):
         self._check_connected()
@@ -192,7 +224,8 @@ class AnafatecLockIn250:
             return
 
         #TODO: Actual device part
-        pass
+        self.device.SetLockInSensitivity(self.sensitivity_index)
+        print(f"Sensitivity set to {self.sensitivity_V} V")
 
     def get_sensitivity_V(self):
         self._check_connected()
@@ -221,8 +254,8 @@ class AnafatecLockIn250:
             print(f"The reference source is {self.reference_source}")
             return
 
-        #TODO: actual device
-        pass
+        self.device.SetLockInPllOn(self.reference_source_index)
+        print(f"Reference set to {self.reference_source}")
                   
 
     def get_reference_source(self): 
@@ -248,8 +281,12 @@ class AnafatecLockIn250:
                 "theta_deg": 0.0,
             }
 
-        #TODO: actual device
-        pass
+       return {
+           "X_V": self.device.GetLockInChannel(11),
+           "Y_V": self.device.GetLockInChannel(10),
+           "R_V": self.device.GetLockInChannel(12),
+           "theta_deg": self.device.GetLockInChannel(13),
+       }
                 
             
         

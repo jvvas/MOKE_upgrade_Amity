@@ -1,0 +1,16 @@
+March 12
+  if (not IORegistry.KeyExists(S)) or (SerNr=0)then begin //SerNr=0 new
+      CopyIniToReg;
+
+
+TMainForm.
+  PopupMenuPopup(Sender: TObject);
+    for PhysUnit ° :      Digits:=3; // MArch 12 0->3
+
+
+TInOutForm
+  SetLockInAmpl (var Ampl : real);
+  Mask:=$7ff; or   Mask :=$ffff;
+
+
+

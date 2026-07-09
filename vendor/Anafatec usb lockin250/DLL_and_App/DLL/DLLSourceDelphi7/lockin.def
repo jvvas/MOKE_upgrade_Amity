@@ -1,0 +1,22 @@
+LIBRARY     LOCKIN.DLL
+
+EXPORTS
+    _FillDataArrays                @8   ; _FillDataArrays
+    _GetLockInChannel              @12  ; _GetLockInChannel
+    _GetLockInStatus               @11  ; _GetLockInStatus
+    _GetVersion                    @2   ; _GetVersion
+    _IsUSBLockin                   @6   ; _IsUSBLockin
+    _SetLockInAUX                  @4   ; _SetLockInAUX
+    _SetLockInAmpl                 @18  ; _SetLockInAmpl
+    _SetLockInCoupling             @9   ; _SetLockInCoupling
+    _SetLockInFreq                 @19  ; _SetLockInFreq
+    _SetLockInHardGain             @10  ; _SetLockInHardGain
+    _SetLockInHarm                 @16  ; _SetLockInHarm
+    _SetLockInPID                  @3   ; _SetLockInPID
+    _SetLockInPhase                @17  ; _SetLockInPhase
+    _SetLockInPllOn                @15  ; _SetLockInPllOn
+    _SetLockInRollOff              @13  ; _SetLockInRollOff
+    _SetLockInSync                 @5   ; _SetLockInSync
+    _SetLockInTimeBase             @7   ; _SetLockInTimeBase
+    _SetLockInTimeConst            @14  ; _SetLockInTimeConst
+    _SetUsedDevice                 @1   ; _SetUsedDevice

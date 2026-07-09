@@ -1,0 +1,15 @@
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\bin\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.exe
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\bin\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.deps.json
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\bin\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.runtimeconfig.json
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\bin\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.runtimeconfig.dev.json
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\bin\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.dll
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\bin\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.pdb
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\obj\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.csprojAssemblyReference.cache
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\obj\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.Form1.resources
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\obj\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.csproj.GenerateResource.cache
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\obj\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.AssemblyInfoInputs.cache
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\obj\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.AssemblyInfo.cs
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\obj\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.csproj.CoreCompileInputs.cache
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\obj\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.dll
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\obj\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.pdb
+D:\Anfatec\AMU\CSharp\PCL_LockIn_Amplifier_Test\obj\Debug\netcoreapp3.1\PCL_LockIn_Amplifier_Test.genruntimeconfig.cache

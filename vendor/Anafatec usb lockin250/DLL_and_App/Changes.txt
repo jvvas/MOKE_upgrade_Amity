@@ -1,0 +1,13 @@
+26.08.24
+- AMU50 Model 2 Bug fix in SetFilter
+
+20.08.24
+- Changes in App
+
+05.08.24
+- Python added delay
+
+24.07.25
+- Added Python over IOCTL examples
+- Some Python over DLL examples were updated
+- updated Manual
