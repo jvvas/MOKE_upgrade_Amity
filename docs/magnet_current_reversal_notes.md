@@ -47,7 +47,7 @@ Python was able to load this DLL using:
 ```python
 import ctypes
 
-dll = ctypes.WinDLL(r"FULL_PATH_TO_cviVXDWrapper.dll")
+dll = ctypes.WinDLL(r"C:\Program Files\National Instruments\LabVIEW 2010\resource\cviVXDWrapper.dll")
 ```
 
 The NI low-level support driver was checked using:
