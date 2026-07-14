@@ -79,3 +79,10 @@ USB details:
 - Product ID: `0x2000`
 - Bulk OUT: `0x02`
 - Bulk IN: `0x86`, `0x84`
+
+### Relay
+High: 3.3 V and Low: 0 V
+When positive, it is 0,0
+Negative,
+Blue is high 
+Red is low 
