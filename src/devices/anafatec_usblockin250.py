@@ -61,8 +61,8 @@ class AnafatecLockIn250:
             
         if LockIn_IOCTL is None:
                 raise RuntimeError(
-                    "LockIn_IOCTL could not be imported This requires windows and drivers from Anafatec".
-                        )
+                    "LockIn_IOCTL could not be imported This requires windows and drivers from Anafatec."
+                )
 
         ##connects to the device
         
@@ -280,13 +280,12 @@ class AnafatecLockIn250:
                 "R_V": 0.0,
                 "theta_deg": 0.0,
             }
-
-       return {
+        return {
            "X_V": self.device.GetLockInChannel(11),
            "Y_V": self.device.GetLockInChannel(10),
            "R_V": self.device.GetLockInChannel(12),
            "theta_deg": self.device.GetLockInChannel(13),
-       }
+        }
                 
             
         
