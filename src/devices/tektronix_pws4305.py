@@ -47,7 +47,7 @@ class TektronixPWS4305:
         self.instrument = self.rm.open_resource(self.resource_name)
         self.instrument.timeout = 5000
         self.connected = True
-        print(f"Connected to {self.resource_name}")
+        print("Connected to {}".format(self.resource_name))
 
         ## need to connect to the device based on the options available and set the voltage limits and set current to 0
 
@@ -91,11 +91,11 @@ class TektronixPWS4305:
 
     def output_off(self):
    
-    """
-    
-    Turn the power supply output off.
-    
-    """
+        """
+        
+        Turn the power supply output off.
+        
+        """
         
         self._check_connected()
 
@@ -116,7 +116,7 @@ class TektronixPWS4305:
         self._check_connected()
 
         if voltage_V> self.max_voltage_V:
-            raise ValueError(f"Voltage exceeds max_voltage_V = {self.max_voltage_V}V")
+            raise ValueError("Voltage exceeds max_voltage_V = {} V".format(self.max_voltage_V))
 
         if voltage_V < 0:
             
@@ -124,10 +124,10 @@ class TektronixPWS4305:
 
         if self.simulation:
             self.voltage_limit_V = voltage_V
-            print(f"Voltage limit set to {self.voltage_limit_V} V")  
+            print("Voltage limit set to {} V".format(self.voltage_limit_V))  
             return
 
-        self.instrument.write(f"VOLT {voltage_V}")
+        self.instrument.write("VOLT {}".format(voltage_V))
         #print(f"Sending SCPI VOLT {voltage_V}")
 
     def set_current(self, current_A):
@@ -143,15 +143,15 @@ class TektronixPWS4305:
         if current_A < 0:
             raise ValueError("Current must be positive. Polarity will be handled separately")
         if current_A > self.max_current_A:
-            raise ValueError(f"Current exceeds max_current = {self.max_current_A} A")
+            raise ValueError("Current exceeds max_current = {} A".format(self.max_current_A))
                              
         self.current_setpoint_A = current_A
 
         if self.simulation:
-            print(f"Current setpoint set to {self.current_setpoint_A} A")
+            print("Current setpoint set to {} A".format(self.current_setpoint_A))
             return
 
-        self.instrument.write(f"CURR {current_A}")
+        self.instrument.write("CURR {}".format(current_A))
 
     def get_current(self):
         return self.current_setpoint_A
