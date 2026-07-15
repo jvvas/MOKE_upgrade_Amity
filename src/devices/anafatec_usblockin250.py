@@ -61,7 +61,7 @@ class AnafatecLockIn250:
             
         if LockIn_IOCTL is None:
                 raise RuntimeError(
-                    "LockIn_IOCTL could not be imported This requires windows and drivers from Anafatec".
+                    "LockIn_IOCTL could not be imported This requires windows and drivers from Anafatec"
                         )
 
         ##connects to the device
@@ -119,12 +119,12 @@ class AnafatecLockIn250:
         self.frequency_Hz = frequency_Hz
         
         if self.simulation:
-            print(f"Frequency set to {self.frequency_Hz} Hz")
+            print("Frequency set to {} Hz".format(self.frequency_Hz))
             return
 
         self.device.SetLockInFreq(self.frequency_Hz)
 
-        print(f"Frequency set to {self.frequency_Hz} Hz")
+        print("Frequency set to {} Hz".format(self.frequency_Hz))
 
         #TODO passing the frequency to the actual device
 
@@ -140,13 +140,13 @@ class AnafatecLockIn250:
         self.amplitude_V = amplitude_V
 
         if self.simulation:
-            print(f"Amplitude set to {self.amplitude_V} V")
+            print("Amplitude set to {} V".format(self.amplitude_V))
             return
 
         #TODO: actual device pass
         self.device.SetLockInAmpl(self.amplitude_V)
 
-        print(f"Amplitude set to {self.amplitude_V} V")
+        print("Amplitude set to {} V".format(self.amplitude_V))
 
     def get_amplitude(self):
         self._check_connected()
@@ -160,13 +160,13 @@ class AnafatecLockIn250:
         self.phase_deg = phase_deg
 
         if self.simulation:
-            print(f"Phase has been set to {self.phase_deg} deg")
+            print("Phase has been set to {} deg".format(self.phase_deg))
             return
 
         
         self.device.SetLockInPhase(self.phase_deg)
 
-        print(f"Phase set to {self.phase_deg} deg")
+        print("Phase set to {} deg".format(self.phase_deg))
         
 
     def get_phase(self):
@@ -177,21 +177,23 @@ class AnafatecLockIn250:
         self._check_connected()
 
         if time_constant_index < 0 or time_constant_index >= len(self.allowed_time_constants_s):
-            raise ValueError(f"Time constant out of range"
-                             f"Time constant index need to be between 0 and {len(self.allowed_time_constants_s)-1}."
-                             f"Please use function get_allowed_time_constants_s() for more information "
-                            )
+            raise ValueError(
+                "Time constant out of range. "
+                "Time constant index needs to be between 0 and {}. "
+                "Please use function get_allowed_time_constants_s() for more information."
+                .format(len(self.allowed_time_constants_s) - 1)
+            )
         
         self.time_constant_index = time_constant_index
         self.time_constant_s = self.allowed_time_constants_s[self.time_constant_index]
 
         if self.simulation:
-            print(f"Time constant has been set to {self.time_constant_s} s")
+            print("Time constant has been set to {} s".format(self.time_constant_s))
             return
 
         #TODO: Actual device setting
         self.device.SetLockInTimeConst(self.time_constant_index)
-        print(f"Time constant set to {self.time_constant_s} s")
+        print("Time constant set to {} s".format(self.time_constant_s))
 
     def get_time_constant(self):
         self._check_connected()
@@ -203,29 +205,30 @@ class AnafatecLockIn250:
 
     def get_allowed_time_constants_s(self):
         for index, value in enumerate(self.allowed_time_constants_s):
-            print(f"{index}:{value}")
+            print("{}:{}".format(index, value))
 
 
     def set_sensitivity_index(self,sensitivity_index):
         self._check_connected()
 
-        if sensitivity_index<0 or sensitivity_index>= len(self.allowed_sensitivities_V):
+        if sensitivity_index < 0 or sensitivity_index >= len(self.allowed_sensitivities_V):
             raise ValueError(
-                f"Sensitivity index out of range."
-                f"The index must be between 0 and {len(self.allowed_sensitivities_V)-1}."
-                f"Please check function get_allowed_sensitivities_V() for more information"
+                "Sensitivity index out of range. "
+                "The index must be between 0 and {}. "
+                "Please check function get_allowed_sensitivities_V() for more information."
+                .format(len(self.allowed_sensitivities_V) - 1)
             )
 
         self.sensitivity_index = sensitivity_index
         self.sensitivity_V = self.allowed_sensitivities_V[self.sensitivity_index]
 
         if self.simulation:
-            print(f"Sensitivity has been set to {self.sensitivity_V} V")
+            print("Sensitivity has been set to {} V".format(self.sensitivity_V))
             return
 
         #TODO: Actual device part
         self.device.SetLockInSensitivity(self.sensitivity_index)
-        print(f"Sensitivity set to {self.sensitivity_V} V")
+        print("Sensitivity set to {} V".format(self.sensitivity_V))
 
     def get_sensitivity_V(self):
         self._check_connected()
@@ -237,7 +240,7 @@ class AnafatecLockIn250:
         
     def get_allowed_sensitivities_V(self):
         for index, value in enumerate(self.allowed_sensitivities_V):
-            print(f"{index}: {value}")
+            print("{}: {}".format(index, value))
 
 
     #reference sources
@@ -251,11 +254,11 @@ class AnafatecLockIn250:
         self.reference_source_index = reference_source_index
 
         if self.simulation:
-            print(f"The reference source is {self.reference_source}")
+            print("The reference source is {}".format(self.reference_source))
             return
 
         self.device.SetLockInPllOn(self.reference_source_index)
-        print(f"Reference set to {self.reference_source}")
+        print("Reference set to {}".format(self.reference_source))
                   
 
     def get_reference_source(self): 
@@ -268,11 +271,12 @@ class AnafatecLockIn250:
 
     def get_allowed_reference_sources(self):
         for index, value in enumerate(self.allowed_reference_sources):
-            print(f"{index}: {value}")
+            print("{}: {}".format(index, value))
 
 
     def read_V(self):
         self._check_connected()
+    
         if self.simulation:
             return {
                 "X_V": 0.0,
@@ -280,14 +284,13 @@ class AnafatecLockIn250:
                 "R_V": 0.0,
                 "theta_deg": 0.0,
             }
-
-       return {
-           "X_V": self.device.GetLockInChannel(11),
-           "Y_V": self.device.GetLockInChannel(10),
-           "R_V": self.device.GetLockInChannel(12),
-           "theta_deg": self.device.GetLockInChannel(13),
-       }
-                
+    
+        return {
+            "X_V": self.device.GetLockInChannel(11),
+            "Y_V": self.device.GetLockInChannel(10),
+            "R_V": self.device.GetLockInChannel(12),
+            "theta_deg": self.device.GetLockInChannel(13),
+        }    
             
         
         
