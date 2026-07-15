@@ -44,7 +44,7 @@ class CurrentReversal:
 
 
     def connect(self):
-         """Load the NI DLL and configure the current reversal interface."""
+        """Load the NI DLL and configure the current reversal interface."""
         
         self.dll = ctypes.WinDLL(self.dll_path)
 
@@ -79,6 +79,11 @@ class CurrentReversal:
 
     def disconnect(self):
         """Disconnect from the current reversal controller."""
+        
+        self._check_connected()
+        if self.state != self.initial_state:
+            self.initialize()
+        
         self.dll = None
         self.connected = False
         self.state = None
@@ -99,9 +104,12 @@ class CurrentReversal:
     def set_negative(self):
         
         """Set the magnet to the negative current polarity."""
-        
         self._write(self.negative_state)
         time.sleep(self.switch_delay)
+
+    def is_connected(self):
+        """Return True if the controller is connected."""
+        return self.connected
 
 
 if __name__ == "__main__":
