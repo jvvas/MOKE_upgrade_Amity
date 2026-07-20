@@ -1,8 +1,8 @@
 '''
- * (C) Copyright 07/2025 
+ * (C) Copyright 07/2025
  *
- * Anfatec Instruments AG 
- * Melanchthonstr. 28 
+ * Anfatec Instruments AG
+ * Melanchthonstr. 28
  * 08606 Oelsnitz/i.V.
  * Germany
  * https://www.anfatec.de/
@@ -20,7 +20,7 @@ import struct
 import time
 from win32 import win32event
 import matplotlib.pyplot as plt
-import winreg 
+import winreg
 import math
 import ctypes
 from collections import namedtuple
@@ -54,11 +54,11 @@ def ReadRegistryKey(value_name):
         Result = float(MyResult[0])
     if regtype == winreg.REG_DWORD:   # int
       Result = value
-      
+
     winreg.CloseKey(key)                                  # close key after read
 
     return Result
-  
+
   except FileNotFoundError:
     print("Key or value not found!")
   except PermissionError:
@@ -70,13 +70,13 @@ def ReadRegistryKey(value_name):
 FILE_DEVICE_UNKNOWN = 0x00000022
 METHOD_BUFFERED = 0
 FILE_ANY_ACCESS = 0x0000
-    
+
 def CTL_CODE(DeviceType, Access, Function_code, Method):
   Result = (DeviceType << 16 ) | (Access << 14) | (Function_code << 2) | (Method);
   return Result
 
 
-IOCTL_SET_OSZI = CTL_CODE(FILE_DEVICE_UNKNOWN,                       
+IOCTL_SET_OSZI = CTL_CODE(FILE_DEVICE_UNKNOWN,
                           METHOD_BUFFERED,
                           0xF10,
                           FILE_ANY_ACCESS);
@@ -111,7 +111,7 @@ IOCTL_SET_FILTER = CTL_CODE(FILE_DEVICE_UNKNOWN,
                             0xF01,
                             FILE_ANY_ACCESS);
 
-IOCTL_SET_CHANNEL32 = CTL_CODE(FILE_DEVICE_UNKNOWN, 
+IOCTL_SET_CHANNEL32 = CTL_CODE(FILE_DEVICE_UNKNOWN,
                                METHOD_BUFFERED,
                                0xF18,
                                FILE_ANY_ACCESS);
@@ -165,12 +165,12 @@ oldChannelAUX1 = None
 oldMaxRangeAUX0 = None
 oldMaxRangeAUX1 = None
 #PID
-oldInputAUX1 = -1  
+oldInputAUX1 = -1
 oldOffsetlAUX1 = None
 oldKpAUX1 = None
 oldTIAUX1 = None
 oldTDAUX1 = None
-oldInputAUX2 = -1  
+oldInputAUX2 = -1
 oldOffsetlAUX2 = None
 oldKpAUX2 = None
 oldTIAUX2 = None
@@ -183,14 +183,14 @@ PhaseIntern = 0
 FreqIntern = 1      # TODO
 TimeIntern = 5      # 0.5 ms
 RollOffIntern = 1   # 12db/Oct
-SyncIntern = 1 
-DACornerFreq = 1 
+SyncIntern = 1
+DACornerFreq = 1
 
 # Filter Coefficients:
 TypeFilterCoeff = namedtuple('Filter', ['a20', 'b21', 'b22', 'a201', 'a0', 'b1', 'b2', 'a01'])
-FilterCoeff6: List[TypeFilterCoeff] = 21 * [0] 
-FilterCoeff12: List[TypeFilterCoeff] = 21 * [0]  # []
-FilterCoeff24: List[TypeFilterCoeff] = 21 * [0]
+FilterCoeff6 = 21 * [0]
+FilterCoeff12= 21 * [0]  # []
+FilterCoeff24= 21 * [0]
 TauArr = 21 * [0]
 
 class LockIn(object):
@@ -202,7 +202,7 @@ class LockIn(object):
         ("Addr", ctypes.c_int32),       # longint (32-bit signed int)
         ("Data", ctypes.c_uint32 * 16)  # Array[0..15] of cardinal (16 x 32-bit unsigned int)
     ]
-  
+
 
   def __init__(self):
     self.data = []
@@ -210,23 +210,23 @@ class LockIn(object):
     self.myplotarr = [[] for _ in range(5)]  # osc
     self.IntFreq = 39062.5   #osc
     self.OsziNeverUsed = -1
-    
+
     print('Init Lockin...')
 
     self.hDriver = win32file.CreateFile('\\\\.\\LockIn',  # fileName
-                   0,                               # desiredAccess 
-                   0,                               # shareMode 
-                   None,                            # security attributes 
-                   win32con.OPEN_EXISTING,          # CreationDisposition (CREATE_NEW,CREATE_ALWAYS,OPEN_EXISTING,OPEN_ALWAYS,TRUNCATE_EXISTING) 
+                   0,                               # desiredAccess
+                   0,                               # shareMode
+                   None,                            # security attributes
+                   win32con.OPEN_EXISTING,          # CreationDisposition (CREATE_NEW,CREATE_ALWAYS,OPEN_EXISTING,OPEN_ALWAYS,TRUNCATE_EXISTING)
                    win32con.FILE_ATTRIBUTE_NORMAL,  # flagsAndAttributes
                    0);
 
     self.FillFilterCoeffUSB() # call only once at beginning
-    self.SetLockInHardGain (1); 
+    self.SetLockInHardGain (1);
     self.SetLockInHarmPhase (HarmonicIntern, PllOnIntern, PhaseIntern);
     self.SetLockInFilter(TimeIntern, RollOffIntern, SyncIntern);
- 
-      
+
+
 
   # // ----------------- Not exported frunctions -------------------- //
 
@@ -327,7 +327,7 @@ class LockIn(object):
       if (Sync > 255):
         Sync = 255
       SyncOn = True
-      self.SetChannel32(16, Sync)    
+      self.SetChannel32(16, Sync)
       self.SetCaptureFreq(FreqIntern/Sync)
       exit
 
@@ -356,18 +356,17 @@ class LockIn(object):
     if (Time > 13+4):
       exit
 
-    match RollOff:
-      case 0:
+    if RollOff == 0:
         Filter = FilterCoeff6[Time]
-      case 1:
+    elif RollOff == 1:
         Filter = FilterCoeff12[Time]
-      case 2:
+    elif RollOff ==2:
         Filter = FilterCoeff24[Time]
-      case _:
+    else:
         exit
 
     Tau = TauArr[Time]
-    if (UsbLockin == True): 
+    if (UsbLockin == True):
       if (Tau > 0):
         Freq = 1/Tau
       else:
@@ -380,34 +379,34 @@ class LockIn(object):
                             inbuf,              # in buffer
                             0,                   # out buffer (or size)
                             None)
-  
-  
+
+
   # Channel 0=AUX1, 1=AUX2
   # DispChannel 0=In, 1= 0,  10=X, 11=Y, 12=R, 13=Phi
   def SetAUX (self, Channel, DispChannel, MaxRange):  # AUX Channel
     if not UsbLockin:
       exit
-      
+
     BaseAddr = 0x40    # default Channel 0
     if (Channel == 1):
       BaseAddr = 0x50
-    
+
     # Source 10=X, 11=Y, 12=R, 13=Phi
     self.SetChannel32(BaseAddr+0, DispChannel);
 
     Offset = 0
-    if (DispChannel == 1): 
+    if (DispChannel == 1):
       #dOffs = MaxRange/10*(int64(1) << 30)
-      dOffs = MaxRange/10*(1 << 30) 
+      dOffs = MaxRange/10*(1 << 30)
       if (dOffs > +2e9):
         dOffs = 2e9
       if (dOffs < -2e9):
         dOffs = -2e9
       Offset = round(dOffs)
-      MaxRange = 1 # take care for div 0    
-    self.SetChannel32(BaseAddr+8, (-Offset)) 
+      MaxRange = 1 # take care for div 0
+    self.SetChannel32(BaseAddr+8, (-Offset))
     #Out Max
-    self.SetChannel32(BaseAddr+7, (-1073740000) >> 1) 
+    self.SetChannel32(BaseAddr+7, (-1073740000) >> 1)
 
 
     # Gain
@@ -416,7 +415,7 @@ class LockIn(object):
       if (DispChannel == 1):
         Scale = 1      # just Offset, no Scale
       if (DispChannel == 10) or (DispChannel == 11):    # X & Y
-        if (MaxRange != 0): 
+        if (MaxRange != 0):
           Scale = 1/MaxRange * HardGain *(1 << 30);     # x & Y
       if (DispChannel == 12):  # R
         if (MaxRange != 0):
@@ -428,9 +427,9 @@ class LockIn(object):
 
 
     try:
-      if (Channel == 0):   
+      if (Channel == 0):
         Scale = Scale * ReadRegistryKey('AUXOutScale0')
-      if (Channel == 1): 
+      if (Channel == 1):
         Scale = Scale * ReadRegistryKey('AUXOutScale1')
     except:
       print('Failed  to get Scale Factor for AuxOut.')
@@ -441,7 +440,7 @@ class LockIn(object):
       Scale = Scale/4
       Shift += 1
      # if Shift>6 then break;
-  
+
     Shift = Shift | (1 << 18)   # subtract 1 from Shift each time
     self.SetChannel32(BaseAddr+1, Shift )   #Shift   8^X    x<=6
 
@@ -462,13 +461,13 @@ class LockIn(object):
     self.SetChannel32(BaseAddr+4, q2)
     self.SetChannel32(BaseAddr+5, -p1)
     self.SetChannel32(BaseAddr+6, -p2)
-    
+
 
   # ------------------------- Exported Functions -------------------------- #
-  
+
   def SetLockInPhase(self, Phase):
     global PhaseIntern
-  
+
     PhaseIntern = Phase
     self.SetLockInHarmPhase (HarmonicIntern, PllOnIntern, PhaseIntern)
     Result = PhaseIntern
@@ -479,7 +478,7 @@ class LockIn(object):
     global HarmonicIntern
     global oldHarmonic
 
-    if (Harmonic == oldHarmonic): 
+    if (Harmonic == oldHarmonic):
       Result = Harmonic
       return Result
     else:
@@ -489,7 +488,7 @@ class LockIn(object):
     self.SetLockInHarmPhase (HarmonicIntern, PllOnIntern, PhaseIntern);
     Result = HarmonicIntern
     return Result
-  
+
 
   # Pll = 0/1/2 Off/On Ref=high/ On Ref=low
   # LIA 24 has no Ref level shift
@@ -514,17 +513,17 @@ class LockIn(object):
 
 
   def SetLockInFreq(self, freq):
-    global oldFreq    # needed to change value 
+    global oldFreq    # needed to change value
     global FreqIntern
-    
+
     if (PllOnIntern == 0):     # pll off
-    
+
       if (freq == oldFreq):
         Result = freq
         return
       else:
         oldFreq = freq
-      
+
       if (freq < 0):
         freq = 0
       if (freq > 2e6):
@@ -541,10 +540,10 @@ class LockIn(object):
                             0,                   # out buffer (or size)
                             None)
       Result = Quarz*deltaphase/65536.0/65536.0;
-      FreqIntern = freq      
+      FreqIntern = freq
       self.SetLockInHarmPhase(HarmonicIntern, PllOnIntern, PhaseIntern)
-    else:  # new 1.06    
-      Result = GetPllFreq()  
+    else:  # new 1.06
+      Result = GetPllFreq()
     return Result
 
 
@@ -552,7 +551,7 @@ class LockIn(object):
     global oldAmpl
     global cport
     global DACornerFreq
-    
+
     if (Ampl == oldAmpl):
       Result = Ampl
       return Result
@@ -563,7 +562,7 @@ class LockIn(object):
     Mask = 0x7ff  # Default for LIA24
     if UsbLockin or (LIAVersion>24):
       Mask = 0xffff # for USB
-   
+
     if (Ampl < 0):
       Ampl = 0
     if (Ampl > 100):
@@ -580,7 +579,7 @@ class LockIn(object):
       DACornerFreq = ReadRegistryKey('LPDA2')
       Corr = 1
       IntAmpl = round(Ampl * Scale * Corr)
-    if (IntAmpl > Mask):     
+    if (IntAmpl > Mask):
       #cport = (cport and (not 0x30)) or 0x20;  # /10
       cport = (cport & (~ 0x30)) | 0x20;  # /10
       Scale = ReadRegistryKey('DAScale1')
@@ -603,7 +602,7 @@ class LockIn(object):
                             inbuf,                 # in buffer
                             0,                     # out buffer (or size)
                             None)
-    
+
     inbuf2 = struct.pack("l", IntAmpl)             # i = integer IntAmpl : integer;
     succ = win32file.DeviceIoControl(self.hDriver, # handle device
                             IOCTL_SET_REF_AMPL,    # io control code
@@ -621,10 +620,10 @@ class LockIn(object):
     return Result
 
 
-  def SetLockInTimeConst(self, TimeConst):  
+  def SetLockInTimeConst(self, TimeConst):
     global oldTimeConst
 
-    if (TimeConst == oldTimeConst):    
+    if (TimeConst == oldTimeConst):
       Result = TimeConst
       return Result
     else:
@@ -636,7 +635,7 @@ class LockIn(object):
     return Result
 
 
-  
+
   def SetLockInRollOff(self, RollOff):
     global oldRollOff, RollOffIntern
 
@@ -671,19 +670,19 @@ class LockIn(object):
       result = win32file.DeviceIoControl(self.hDriver,   # handle device
                             IOCTL_GET_CHANNEL32,    # io control code
                             D,                    # in buffer
-                            4,                    # out buffer size 
+                            4,                    # out buffer size
                             None)                 # overlapped
       Data = struct.unpack_from("l", result)
       Value = -Data[0] * HardGain * 0.3541;  # Jul. 18
       Result = Value
-      
+
     else:      # slow channels
       Ch = 0;
-      D = struct.pack("l", Ch)               
+      D = struct.pack("l", Ch)
       result = win32file.DeviceIoControl(self.hDriver,   # handle device
                             IOCTL_GET_CHANNEL,    # io control code
                             D,                    # in buffer
-                            8,                    # out buffer size 
+                            8,                    # out buffer size
                             None)                 # overlapped
       Data = struct.unpack_from("ll", result)
       Value = 0
@@ -693,48 +692,48 @@ class LockIn(object):
         Value = Data[1] * HardGain;
       elif (Channel == 12):     # R
         Value = math.sqrt(1.0*Data[0]*Data[0]+1.0*Data[1]*Data[1])  * HardGain;
-      elif (Channel == 13): 
+      elif (Channel == 13):
         Value = math.atan2(Data[0], Data[1]) * 57.2957795;  # *360/2/Pi
       Result = Value
-      
+
     return Result
 
 
   def SetLockInHardGain(self, Gain):
     global oldGain
-    global HardGain, ADCornerFreq, PhiScale 
-  
+    global HardGain, ADCornerFreq, PhiScale
+
     if (Gain == oldGain):
       Result = Gain
       return Result
     else:
       oldGain = Gain
-    
-    match Gain:
-      case 1: 
-          Result = 1
-          HardGain = ReadRegistryKey('ADScale0')
-          self.SetLockInCPort (14, 14)
-          ADCornerFreq = ReadRegistryKey('LPAD0')
-          PhiScale = ReadRegistryKey('Phi0')
-      case 10 | 2: 
-          Result = 10
-          HardGain = ReadRegistryKey('ADScale1')
-          self.SetLockInCPort (14, 12)
-          ADCornerFreq = ReadRegistryKey('LPAD1')
-          PhiScale = ReadRegistryKey('Phi1')
-      case 100 | 3 :
-          Result = 100
-          HardGain = ReadRegistryKey('ADScale2')
-          self.SetLockInCPort (14, 8)
-          ADCornerFreq = ReadRegistryKey('LPAD2')
-          PhiScale = ReadRegistryKey('Phi2')
-      case _: # default HardGain =1
-          Result = 1
-          HardGain = ReadRegistryKey('ADScale0')
-          self.SetLockInCPort (14, 14)
-          ADCornerFreq = ReadRegistryKey('LPAD0')
-          PhiScale = ReadRegistryKey('Phi0')
+
+    if Gain == 1:
+
+        Result = 1
+        HardGain = ReadRegistryKey('ADScale0')
+        self.SetLockInCPort (14, 14)
+        ADCornerFreq = ReadRegistryKey('LPAD0')
+        PhiScale = ReadRegistryKey('Phi0')
+    elif Gain == 10 or Gain == 2:
+        Result = 10
+        HardGain = ReadRegistryKey('ADScale1')
+        self.SetLockInCPort (14, 12)
+        ADCornerFreq = ReadRegistryKey('LPAD1')
+        PhiScale = ReadRegistryKey('Phi1')
+    elif Gain == 100 or Gain == 3 :
+        Result = 100
+        HardGain = ReadRegistryKey('ADScale2')
+        self.SetLockInCPort (14, 8)
+        ADCornerFreq = ReadRegistryKey('LPAD2')
+        PhiScale = ReadRegistryKey('Phi2')
+    else: # default HardGain =1
+        Result = 1
+        HardGain = ReadRegistryKey('ADScale0')
+        self.SetLockInCPort (14, 14)
+        ADCornerFreq = ReadRegistryKey('LPAD0')
+        PhiScale = ReadRegistryKey('Phi0')
 
     self.SetLockInHarmPhase (HarmonicIntern, PllOnIntern, PhaseIntern);
     '''
@@ -744,20 +743,20 @@ class LockIn(object):
     if oldChannelAUX1>=0 then
       SetAUX(1, oldChannelAUX1, oldMaxRangeAUX1);
     '''
-    return Result    
+    return Result
 
   def GetLockInStatus(self):
     Status = self.GetStatusLockIn()
     Result = Status
     return Result
-      
+
 
   def GetStatusLockIn(self):
     Antwort = win32file.DeviceIoControl(self.hDriver,          # handle device
                           IOCTL_GET_STATUS,   # io control code
                           None,               # in buffer
                           4,                  # out buffer size (=longint)
-                          None) 
+                          None)
     Status = struct.unpack_from("l", Antwort)[0]
 
     if (len(Antwort) != 4):
@@ -765,7 +764,7 @@ class LockIn(object):
 
     #isUsbLockin = (Status & 0x10000)
     #Overload = (Status & 2)    # Check for Overload
-    
+
     return Status
 
 
@@ -799,11 +798,11 @@ class LockIn(object):
     self.SetLockInCPort(3 << 10, InputMode << 10);
     Result = InputMode;
     return Result
-  
-  
+
+
   ############################################################################
 
- 
+
 
   # June 12
   def SetLockInTimeBase(self, TimeBase):
@@ -813,8 +812,8 @@ class LockIn(object):
 
   # June 12
   def SetLockInSync(self, Sync):
-    global oldSync 
-    
+    global oldSync
+
     if (oldSync == Sync):
       Result = Sync
       return Result
@@ -826,7 +825,7 @@ class LockIn(object):
     Result = SyncIntern
     return Result
 
-  
+
   # Channel 0 or 1
   # Input
   def SetLockInAUX(self, Channel, Input, MaxRange):
@@ -856,7 +855,7 @@ class LockIn(object):
         oldChannelAUX1 = Input
         oldMaxRangeAUX1 = MaxRange
 
-   
+
   #May 18 procedure SetLockInPID (Channel0, Channel1: LongInt; t0, tD, tI, kP: Double); export; cdecl;
   def SetLockInPID(self, Channel, Input, Offset, Kp, Ti, Td):
     Result = True
@@ -866,7 +865,7 @@ class LockIn(object):
     # AUX1
     if (Channel == 0):
       global oldInputAUX1, oldOffsetlAUX1, oldKpAUX1, oldTIAUX1, oldTDAUX1
-      
+
       # something to change?
       if ((Input == oldInputAUX1) and (Offset == oldOffsetlAUX1) and
        (Kp == oldKpAUX1) and (Ti == oldTIAUX1) and (Td == oldTDAUX1)):
@@ -883,21 +882,21 @@ class LockIn(object):
     # AUX2
     if (Channel == 1):
       global oldInputAUX2, oldOffsetlAUX2, oldKpAUX2, oldTIAUX2, oldTDAUX2
-  
+
       # something to change?
       if ((Input == oldInputAUX2) and (Offset == oldOffsetlAUX2) and
-       (Kp == oldKpAUX2) and (Ti == oldTIAUX2) and (Td == oldTDAUX2)): 
+       (Kp == oldKpAUX2) and (Ti == oldTIAUX2) and (Td == oldTDAUX2)):
         return Result
 
       Result = self.SetPID_Analog(1, Input, Offset, Ti, Td, Kp)
-      
+
       oldInputAUX2 = Input
       oldOffsetlAUX2 = Offset
       oldKpAUX2 = Kp
       oldTIAUX2 = Ti
       oldTDAUX2 = Td
- 
-  
+
+
   ####################### INOUT.PAS ###############################
   def GetChannel32(self, Addr):
     inbuf = struct.pack("l", Addr)
@@ -915,13 +914,13 @@ class LockIn(object):
   def SetChannel32(self, Addr, Cont):
     if (Addr > 255):
       exit
-    inbuf = struct.pack("ll", Addr, Cont)       # 2x DWORD 
+    inbuf = struct.pack("ll", Addr, Cont)       # 2x DWORD
     win32file.DeviceIoControl(self.hDriver,      # handle device
                           IOCTL_SET_CHANNEL32,   # io control code
                           inbuf,                 # in buffer
                           0,                     # out buffer size
-                          None)   
-  
+                          None)
+
   # not USB
   def FillFilterCoeff(self):
     TauArr[0] = 0.2e-3
@@ -1002,7 +1001,7 @@ class LockIn(object):
     TypeFilterCoeff(a20=2147483647, b21=0, b22=0, a201=2147483647,
                     a0=65536, b1=2147434798, b2=1073692975, a01=65536)     # 13 = 5 s
     ]
-  
+
 
     FilterCoeff24 = [
     TypeFilterCoeff(a20=1150322861, b21=997209670, b22=253523500, a201=1232330755,
@@ -1055,7 +1054,7 @@ class LockIn(object):
     TauArr[15] = 1
     TauArr[16] = 2
     TauArr[17] = 5
-    
+
 
     global FilterCoeff6, FilterCoeff12, FilterCoeff24
 
@@ -1179,15 +1178,15 @@ class LockIn(object):
 
 
   def GetPllFreq (self):
-    Scale = 2.3283e-3 
+    Scale = 2.3283e-3
     AngleStep = self.GetChannel32(-2)    # -2 = AngleStep
-    Result = Scale * AngleStep 
+    Result = Scale * AngleStep
     return Result
 
 
   def SetMyDsp (self, DSPData):
     Buffer = self.TDSPBuffer()      #init buffer
-    
+
     # Stack-> Memory
     Buffer.Addr = DSPData.Addr
     for i in range(16):  # 0-15
@@ -1202,8 +1201,8 @@ class LockIn(object):
     return
 
 
-  def bound (self, Data):     
-      if (Data > +1e9): 
+  def bound (self, Data):
+      if (Data > +1e9):
         Data = +1e9
         self.Err += 1
       elif (Data < -1e9):
@@ -1214,7 +1213,7 @@ class LockIn(object):
 
   def SetPID_Analog(self, Channel, InCh, Offset, TI, TD, kP): # boolean;
 
-    self.Err = 0       # no math error    
+    self.Err = 0       # no math error
     Result = False     # default settings are impossible
     if not UsbLockin:
       exit
@@ -1223,13 +1222,13 @@ class LockIn(object):
     if (Channel == 1):
       BaseAddr = 0x50
 
-    DSPData = self.TDSPBuffer()  #init buffer     
+    DSPData = self.TDSPBuffer()  #init buffer
     DSPData.Addr = BaseAddr;
 
     #link to Display or LockinChannel := MainForm.Display[Channel].Channel; or
     # Source 0=IN(ADC) 1=0 10=X, 11=Y, 12=R, 13=Phi
     LockinChannel = InCh
- 
+
     ScaleIn = HardGain
     if (InCh == 1):
       ScaleIn = 10 / (1 << 29)  # Ch=1<=> 0 input
@@ -1240,7 +1239,7 @@ class LockIn(object):
 
     # Offset = Setpoint
     Offset = Offset / ScaleIn
-    Offset = self.bound(Offset) 
+    Offset = self.bound(Offset)
 
     if (TI == 0):
       #0 <=> inf, so just PD (no PID)
@@ -1265,7 +1264,7 @@ class LockIn(object):
       kpMalTs = 2 * kP * (Tf + TD) / T0
       kPt0DivtI = kP * T0 / TI
       #kPt0Div2tI = kPt0DivtI / 2
- 
+
       p1 = (-4 * tfDivt0) / nenner
       p2 = (2 * tfDivt0 - 1) / nenner
       q0 = (kP + kpMalTs + kPt0DivtI / 2 * nenner) / nenner
@@ -1292,7 +1291,7 @@ class LockIn(object):
       Shift += 1
       if (Shift > 6):
         self.Err += 1
- 
+
     q0 = self.bound(q0)
     q1 = self.bound(q1)
     q2 = self.bound(q2)
@@ -1301,10 +1300,10 @@ class LockIn(object):
 
     p1_scaled = -round(p1 * ScaleP)
     sendP1 = p1_scaled % (2 ** 32)  # = cardinal in Pascal
-    
+
     p2_scaled = -round(p2 * ScaleP)
     sendP2 = p2_scaled % (2 ** 32)  # = cardinal in Pascal
-    
+
 
     if (self.Err == 0):
       Result = True
@@ -1315,16 +1314,16 @@ class LockIn(object):
     DSPData.Data[1] = RegShift
     DSPData.Data[2] = round(q0) % (2 ** 32)   #cardinal(round(Q0))
     DSPData.Data[3] = round(q1) % (2 ** 32)   #cardinal(round(Q1))
-    DSPData.Data[4] = round(q2) % (2 ** 32)   #cardinal(round(Q2))    
+    DSPData.Data[4] = round(q2) % (2 ** 32)   #cardinal(round(Q2))
     DSPData.Data[5] = sendP1
     DSPData.Data[6] = sendP2
     DSPData.Data[7] = -536870000  #Max, const. just depend on HW, don't change
     DSPData.Data[8] = round(Offset) % (2 ** 32)  #Cardinal(round(offset))
-    
+
     self.SetMyDsp(DSPData)
     return Result
 
-    
+
 
   ####################### FROM EXE? #########################
 
@@ -1332,7 +1331,7 @@ class LockIn(object):
   def RestartXAxis(self):
     # set timebase to 0 -> because driver wants to keep old x-axis values
     self.SetLockInTimeBase(0)
-  
+
   def OsziInit(self, timeBase):
     IdleCounts = 0
     try:
@@ -1346,7 +1345,7 @@ class LockIn(object):
 
     DataArray = [0]*5
     DataArray[0] = IdleCounts  # TimeBase idlecounts between points
-    DataArray[1] = 1     # 
+    DataArray[1] = 1     #
     DataArray[2] = 0     # don't care
     DataArray[3] = 0     # don't care
     DataArray[4] = 0     # don't care
@@ -1361,15 +1360,15 @@ class LockIn(object):
       Result = (IdleCounts+1)/self.IntFreq;
 
     return Result
-  
-  
+
+
   def GetOszi(self):
-  
+
     getchannels = [0,3,4]  # 0=xaxis, 3=X, 4=Y
     for i in getchannels:
         inbuf = struct.pack("l", i)     #l = long
         outbuf = win32file.DeviceIoControl(self.hDriver, # handle device
-                          IOCTL_GET_OSZI2,      # io control code 
+                          IOCTL_GET_OSZI2,      # io control code
                           inbuf,                # in buffer
                           4096,                 # out buffer (or size)
                           None)                 # overlapped
@@ -1380,8 +1379,8 @@ class LockIn(object):
         # so discard the first data points
         if (self.OsziNeverUsed < 0):
           self.myplotarr.clear()
-          self.myplotarr = [[] for _ in range(5)] 
-        else:          
+          self.myplotarr = [[] for _ in range(5)]
+        else:
           for j in range(len(D2)) :
             self.myplotarr[i].append(D2[j])  # append data to array for plot
 
