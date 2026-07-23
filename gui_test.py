@@ -17,8 +17,8 @@ sample_frame = LabelFrame(root,
 
 sample_frame.place(x=10,
                    y=10,
-                   width=330,
-                   height=230)
+                   width=290,
+                   height=180)
 
 Label(sample_frame,
       text="Sample Name").grid(row=0,
@@ -80,9 +80,9 @@ parameter_frame = LabelFrame(root,
                              font=("Arial",11,"bold"))
 
 parameter_frame.place(x=10,
-                      y=250,
-                      width=330,
-                      height=200)
+                      y=200,
+                      width=290,
+                      height=180)
 
 
 # Maximum Current
@@ -155,63 +155,63 @@ delay_entry.grid(row=4,column=1)
 # LOCK-IN SETTINGS
 # =====================================================
 
-lockin_frame = LabelFrame(root,
-                          text="Advanced Lock-In Settings",
-                          font=("Arial",11,"bold"))
-
-lockin_frame.place(x=700,
-                   y=10,
-                   width=570,
-                   height=250)
-
-Label(lockin_frame,text="Reference").grid(row=0,column=0,padx=5,pady=5,sticky="w")
-
-reference = StringVar()
-reference.set("Internal")
-
-OptionMenu(lockin_frame,
-           reference,
-           "Internal",
-           "External").grid(row=0,column=1)
-
-Label(lockin_frame,text="Frequency (Hz)").grid(row=1,column=0,padx=5,pady=5,sticky="w")
-
-frequency = Entry(lockin_frame,width=15)
-frequency.insert(0,"100")
-frequency.grid(row=1,column=1)
-
-Label(lockin_frame,text="Amplitude (V)").grid(row=2,column=0,padx=5,pady=5,sticky="w")
-
-amplitude = Entry(lockin_frame,width=15)
-amplitude.insert(0,"1")
-amplitude.grid(row=2,column=1)
-
-Label(lockin_frame,text="Phase (deg)").grid(row=3,column=0,padx=5,pady=5,sticky="w")
-
-phase = Entry(lockin_frame,width=15)
-phase.insert(0,"0")
-phase.grid(row=3,column=1)
-
-Label(lockin_frame,text="Sensitivity").grid(row=4,column=0,padx=5,pady=5,sticky="w")
-
-sensitivity = Entry(lockin_frame,width=15)
-sensitivity.insert(0,"10")
-sensitivity.grid(row=4,column=1)
-
-Label(lockin_frame,text="Time Constant").grid(row=5,column=0,padx=5,pady=5,sticky="w")
-
-time_constant = Entry(lockin_frame,width=15)
-time_constant.insert(0,"100 ms")
-time_constant.grid(row=5,column=1)
-
-Label(lockin_frame,text="Input Channel").grid(row=6,column=0,padx=5,pady=5,sticky="w")
-
-channel = StringVar()
-channel.set("1")
-
-OptionMenu(lockin_frame,
-           channel,
-           "1","2","3","4","5","6","7","8","9","10","11","12").grid(row=6,column=1)
+##lockin_frame = LabelFrame(root,
+##                          text="Advanced Lock-In Settings",
+##                          font=("Arial",11,"bold"))
+##
+##lockin_frame.place(x=700,
+##                   y=10,
+##                   width=570,
+##                   height=250)
+##
+##Label(lockin_frame,text="Reference").grid(row=0,column=0,padx=5,pady=5,sticky="w")
+##
+##reference = StringVar()
+##reference.set("Internal")
+##
+##OptionMenu(lockin_frame,
+##           reference,
+##           "Internal",
+##           "External").grid(row=0,column=1)
+##
+##Label(lockin_frame,text="Frequency (Hz)").grid(row=1,column=0,padx=5,pady=5,sticky="w")
+##
+##frequency = Entry(lockin_frame,width=15)
+##frequency.insert(0,"100")
+##frequency.grid(row=1,column=1)
+##
+##Label(lockin_frame,text="Amplitude (V)").grid(row=2,column=0,padx=5,pady=5,sticky="w")
+##
+##amplitude = Entry(lockin_frame,width=15)
+##amplitude.insert(0,"1")
+##amplitude.grid(row=2,column=1)
+##
+##Label(lockin_frame,text="Phase (deg)").grid(row=3,column=0,padx=5,pady=5,sticky="w")
+##
+##phase = Entry(lockin_frame,width=15)
+##phase.insert(0,"0")
+##phase.grid(row=3,column=1)
+##
+##Label(lockin_frame,text="Sensitivity").grid(row=4,column=0,padx=5,pady=5,sticky="w")
+##
+##sensitivity = Entry(lockin_frame,width=15)
+##sensitivity.insert(0,"10")
+##sensitivity.grid(row=4,column=1)
+##
+##Label(lockin_frame,text="Time Constant").grid(row=5,column=0,padx=5,pady=5,sticky="w")
+##
+##time_constant = Entry(lockin_frame,width=15)
+##time_constant.insert(0,"100 ms")
+##time_constant.grid(row=5,column=1)
+##
+##Label(lockin_frame,text="Input Channel").grid(row=6,column=0,padx=5,pady=5,sticky="w")
+##
+##channel = StringVar()
+##channel.set("1")
+##
+##OptionMenu(lockin_frame,
+##           channel,
+##           "1","2","3","4","5","6","7","8","9","10","11","12").grid(row=6,column=1)
 
 # =====================================================
 # INSTRUMENT STATUS
@@ -222,8 +222,8 @@ status_frame = LabelFrame(root,
                           font=("Arial",11,"bold"))
 
 status_frame.place(x=10,
-                   y=460,
-                   width=330,
+                   y=390,
+                   width=290,
                    height=150)
 
 Label(status_frame,text="Power Supply").grid(row=0,column=0,padx=5,pady=5,sticky="w")
@@ -246,10 +246,10 @@ Label(status_frame,text="● Offline",fg="red").grid(row=3,column=1)
 control_frame = LabelFrame(root,
                            text="Measurement Control")
 
-control_frame.place(x=350,
-                    y=530,
-                    width=910,
-                    height=80)
+control_frame.place(x=310,
+                    y=545,
+                    width=550,
+                    height=90)
 
 
 #Start
@@ -313,30 +313,41 @@ exit_button.grid(row=0,
 log_frame = LabelFrame(root,
                        text="Measurement Log")
 
-log_frame.place(x=350,
-                y=430,
-                width=500,
-                height=100)
+log_frame.place(x=870,
+                y=545,
+                width=390,
+                height=90)
 
+# Scrollbar
+log_scroll = Scrollbar(log_frame)
+log_scroll.pack(side=RIGHT,
+                fill=Y)
+
+# Log Text Box
 log_box = Text(log_frame,
-               width=150,
-               height=10)
+               wrap="word",
+               yscrollcommand=log_scroll.set,
+               font=("Consolas", 9))
 
-log_box.pack(fill="both",
+log_box.pack(side=LEFT,
+             fill=BOTH,
              expand=True,
              padx=5,
              pady=5)
 
+# Connect scrollbar with text box
+log_scroll.config(command=log_box.yview)
+
+# Initial Messages
 log_box.insert(END, "=====================================\n")
 log_box.insert(END, " MOKE Automation System Started\n")
 log_box.insert(END, "=====================================\n")
 log_box.insert(END, "Waiting for user...\n")
 
+# Auto-scroll logging function
 def write_log(message):
     log_box.insert(END, message + "\n")
     log_box.see(END)
-
-
 # =====================================================
 # PROGRESS
 # =====================================================
@@ -344,10 +355,10 @@ def write_log(message):
 progress_frame = LabelFrame(root,
                             text="Measurement Progress")
 
-progress_frame.place(x=860,
-                     y=430,
-                     width=400,
-                     height=100)
+progress_frame.place(x=10,
+                     y=545,
+                     width=290,
+                     height=90)
 
 progress = ttk.Progressbar(progress_frame,
                            orient="horizontal",
@@ -360,7 +371,7 @@ progress = ttk.Progressbar(progress_frame,
 
 progress = ttk.Progressbar(progress_frame,
                            orient="horizontal",
-                           length=300,
+                           length=250,
                            mode="determinate")
 
 progress.pack(pady=10)
@@ -369,22 +380,22 @@ progress.pack(pady=10)
 # Progress percentage + loop + point information
 
 progress_info = Frame(progress_frame)
-progress_info.pack(pady=5)
+progress_info.pack(pady=2)
 
 progress_label = Label(progress_info,
                        text="0 %")
 progress_label.pack(side=LEFT,
-                    padx=5)
+                    padx=2)
 
 loop_label = Label(progress_info,
                    text="Loop: 0 / 0")
 loop_label.pack(side=LEFT,
-                padx=10)
+                padx=5)
 
 point_label = Label(progress_info,
                     text="Point: 0 / 0")
 point_label.pack(side=LEFT,
-                 padx=10)
+                 padx=5)
 
 time_label = Label(progress_info,
                    text="Time: 00:00")
@@ -392,5 +403,25 @@ time_label.pack(side=LEFT,
                 padx=10)
 
 
+
+# =====================================================
+# Loop
+# =====================================================
+
+graph_frame = LabelFrame(
+    root,
+    text="Live MOKE Graph",
+    font=("Arial", 11, "bold")
+)
+
+graph_frame.place(
+    x=310,
+    y=10,
+    width=950,
+    height=530
+)
+
+##from matplotlib.figure import Figure
+##from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 root.mainloop()
