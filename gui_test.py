@@ -247,8 +247,8 @@ control_frame = LabelFrame(root,
                            text="Measurement Control")
 
 control_frame.place(x=350,
-                    y=280,
-                    width=920,
+                    y=530,
+                    width=910,
                     height=80)
 
 
@@ -314,7 +314,7 @@ log_frame = LabelFrame(root,
                        text="Measurement Log")
 
 log_frame.place(x=350,
-                y=500,
+                y=430,
                 width=500,
                 height=100)
 
@@ -344,8 +344,8 @@ def write_log(message):
 progress_frame = LabelFrame(root,
                             text="Measurement Progress")
 
-progress_frame.place(x=900,
-                     y=370,
+progress_frame.place(x=860,
+                     y=430,
                      width=400,
                      height=100)
 
